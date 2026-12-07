@@ -25,10 +25,8 @@
   "type": "module",
   "scripts": {
     "build": "BB_CLI= bb plugin build",
-    "check": "bun run format:check && bun run lint && tsc --noEmit && bun run check:knip",
+    "check": "bun fmt --check && bun run lint && tsc --noEmit && bun run check:knip",
     "test": "bun test",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
     "lint": "oxlint --deny-warnings",
     "check:knip": "knip"
   },
@@ -42,7 +40,6 @@
     "bb-app": "0.47.1",
     "esbuild": "0.28.1",
     "knip": "6.45.1",
-    "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
     "tailwindcss": "4.3.0",
     "typescript": "5.9.3"
@@ -59,5 +56,6 @@
     },
     "server": "./server.ts",
     "app": "./app.tsx"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }
