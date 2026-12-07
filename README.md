@@ -89,4 +89,4 @@ bun test
 bun run build
 ```
 
-`bun run check` checks formatting with oxfmt, lints with oxlint and the [landmines](https://github.com/interfere-inc/landmines) rules, type-checks, then runs [Knip](https://knip.dev) for unused files and dependencies. `bun run format` formats the repo in place. The landmines rules need Node 22.18 or later on `PATH`. `.oxfmtrc.jsonc` and `.oxlintrc.devkit.jsonc` are the shared [devkit](https://github.com/neoromantic/devkit) configs, kept unchanged; this repo's lint exceptions go in `.oxlintrc.json`.
+`bun run check` checks formatting with `bun fmt`, lints with oxlint and the [landmines](https://github.com/interfere-inc/landmines) rules, type-checks, then runs [Knip](https://knip.dev) for unused files and dependencies. `bun fmt` formats the repo in place. The landmines rules need Node 22.18 or later on `PATH`. `.oxlintrc.devkit.jsonc` is the shared [devkit](https://github.com/neoromantic/devkit) lint config, kept unchanged; this repo's lint exceptions go in `.oxlintrc.json`.
