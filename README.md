@@ -9,10 +9,10 @@ See the model family and reasoning effort for each BB thread’s next turn. The 
 Requires BB 0.46.1 and SDK 0.6.49 or later. Install the pinned Git release:
 
 ```sh
-bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.0 --yes
+bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.1 --yes
 ```
 
-You can also install from **Community Plugins → Model & Effort Badges** once the catalog lists 0.8.0. For a source that already tracks 0.8.x, run `bb plugin update model-effort-badges --yes`.
+You can also install from **Community Plugins → Model & Effort Badges** once the catalog lists 0.8.1. For a source that already tracks 0.8.x, run `bb plugin update model-effort-badges --yes`.
 
 If you have a pinned install or a catalog source that tracks `^0.7.0`, follow the [migration guide](MIGRATION.md) to keep your settings.
 
