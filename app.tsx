@@ -5,15 +5,13 @@ import {
   useSdk,
   useSettings,
 } from "@get-bb/plugin-sdk/app";
-import { describe, type Badge, type Catalog, type Execution } from "./format";
+import { toBadge, type Badge, type Catalog, type Execution } from "./format";
 
 const ICON = "[data-sidebar-thread-provider]";
 const BADGE = "data-model-effort";
 const TIP = "data-model-effort-tip";
 // WARNING: a :has() rule in place of this attribute restyles the whole sidebar on every row change.
 const TILE = "data-model-effort-tile";
-
-const TILE_PROVIDERS = new Set(["codex", "claude-code"]);
 
 type Placement = "tile" | "under" | "beside";
 type Entry = { key: string; execution: Execution | null };
@@ -30,16 +28,25 @@ const CSS = `
 [${BADGE}][data-placement="beside"] { display: inline-flex; align-items: baseline; flex-shrink: 0; margin: 0 6px 0 -2px; padding: 0 4px; border-radius: 4px; font-size: 10.5px; line-height: 16px; background: color-mix(in oklab, var(--muted-foreground) 14%, transparent); }
 [data-sidebar-thread-provider][${TILE}] { width: auto; min-width: 18px; margin-right: 4px; justify-content: flex-start; }
 [data-sidebar-thread-provider][${TILE}] > :not([${BADGE}]) { display: none; }
-[${BADGE}][data-placement="tile"] { --effort-width: 0px; position: relative; display: inline-flex; align-items: baseline; justify-content: center; width: 18px; padding-bottom: 3px; font-size: var(--text-2xs); line-height: 14px; font-weight: 600; color: light-dark(oklch(from var(--tile) .45 min(calc(c * var(--pbm-chroma-scale)), var(--pbm-chroma-cap)) h), oklch(from var(--tile) .82 min(calc(c * var(--pbm-chroma-scale)), var(--pbm-chroma-cap)) h)); }
+[${BADGE}][data-placement="tile"] { --effort-width: 0px; position: relative; display: inline-flex; align-items: baseline; justify-content: center; width: 18px; padding-bottom: 3px; font-size: var(--text-2xs); line-height: 14px; font-weight: 600; color: var(--muted-foreground); }
+[${BADGE}][data-placement="tile"][data-vendor], [${BADGE}][data-effort="p"] { color: light-dark(oklch(from var(--tile) .45 min(calc(c * var(--pbm-chroma-scale, 1)), var(--pbm-chroma-cap, .17)) h), oklch(from var(--tile) .82 min(calc(c * var(--pbm-chroma-scale, 1)), var(--pbm-chroma-cap, .17)) h)); }
+[${BADGE}][data-placement="tile"][data-vendor="grok"] { color: var(--sidebar-foreground); }
 [${BADGE}][data-placement="tile"] b { font-size: 1.1em; font-weight: 700; letter-spacing: 0; color: inherit; }
 [${BADGE}][data-placement="tile"] b + span { display: none; }
 [${BADGE}][data-placement="tile"]::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 2px; width: var(--effort-width); background: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 3px); }
+[${BADGE}][data-placement="tile"][data-orchestrator]::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 8px; height: 1px; background: currentColor; }
+[${BADGE}]:not([data-placement="tile"])[data-orchestrator] b::after { content: "+"; }
 [${BADGE}][data-effort="h"] { --effort-width: 2px; }
 [${BADGE}][data-effort="xh"] { --effort-width: 5px; }
 [${BADGE}][data-effort="max"] { --effort-width: 8px; }
 [${BADGE}]:is([data-effort="u"], [data-effort="uc"]) { --effort-width: 11px; }
-[data-sidebar-thread-provider="codex"] > [${BADGE}][data-placement="tile"] { --tile: var(--pbm-brand-codex); }
-[data-sidebar-thread-provider="claude-code"] > [${BADGE}][data-placement="tile"] { --tile: var(--pbm-brand-claude-code); }
+[${BADGE}][data-vendor="claude"] { --tile: var(--pbm-brand-claude-code, #D97757); }
+[${BADGE}][data-vendor="gpt"] { --tile: var(--pbm-brand-codex, #10A37F); }
+[${BADGE}][data-vendor="gemini"] { --tile: var(--pbm-brand-antigravity-plus, #4285F4); }
+[${BADGE}][data-vendor="qwen"] { --tile: #C9A227; }
+[${BADGE}][data-vendor="opencode"] { --tile: var(--pbm-brand-acp-opencode, #B8C425); }
+[${BADGE}][data-effort="p"] { --tile: #E0569B; --effort-width: 14px; }
+[${BADGE}][data-effort="p"] b { color: inherit; }
 [${TIP}] { margin-top: 1px; opacity: .8; }
 `;
 
@@ -163,6 +170,9 @@ function ModelEffortBadges() {
       icon.toggleAttribute(TILE, placement === "tile");
       el.dataset.thread = threadId;
       el.dataset.effort = badge.effort;
+      if (badge.vendor) el.dataset.vendor = badge.vendor;
+      else delete el.dataset.vendor;
+      el.toggleAttribute("data-orchestrator", badge.orchestrator);
       el.dataset.tooltip = badge.tooltip;
       const [model, effort, description] = el.children;
       setText(model!, badge.model);
@@ -175,12 +185,13 @@ function ModelEffortBadges() {
       const icon = document.querySelector<HTMLElement>(`${ICON}[data-state$="open"]`);
       const text = icon && badgeOf(icon)?.dataset.tooltip;
       const hidden = icon && document.getElementById(icon.getAttribute("aria-describedby") ?? "");
-      if (!text || !hidden?.parentElement || hidden.parentElement.querySelector(`[${TIP}]`)) return;
+      const box = hidden && (hidden.closest("[data-state]") ?? hidden.parentElement);
+      if (!text || !box || box.querySelector(`[${TIP}]`)) return;
       const line = document.createElement("div");
       line.setAttribute(TIP, "");
       line.setAttribute("aria-hidden", "true");
       line.textContent = text;
-      hidden.before(line);
+      box.append(line);
     };
 
     const sync = () => {
@@ -205,15 +216,13 @@ function ModelEffortBadges() {
         if (requested.get(threadId) !== key) loadExecution(threadId, key);
         if (!requestedCatalogs.has(providerId)) loadCatalog(providerId);
         const entry = executions.get(threadId);
-        const rendered =
-          placement === "tile" && !TILE_PROVIDERS.has(providerId) ? "under" : placement;
         if (entry)
           render(
             icon,
             link,
             threadId,
-            describe(entry.execution, catalogs.get(providerId)),
-            rendered,
+            toBadge(entry.execution, catalogs.get(providerId), providerId),
+            placement,
           );
       }
       showTooltip();

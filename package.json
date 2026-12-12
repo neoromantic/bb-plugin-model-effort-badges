@@ -1,7 +1,7 @@
 {
   "name": "bb-plugin-model-effort-badges",
-  "version": "0.7.3",
-  "description": "Shows each thread's model and reasoning effort at its provider logo.",
+  "version": "0.8.0",
+  "description": "Shows the model family and reasoning effort for each thread in the BB sidebar.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -50,12 +50,18 @@
   },
   "bb": {
     "name": "Model & Effort Badges",
-    "description": "Shows each thread's model and reasoning effort at its provider logo.",
+    "description": "Shows the model family and reasoning effort for each thread in the BB sidebar.",
     "branding": {
       "icon": "Gauge"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-management",
+    "screenshots": [
+      "./assets/badges.png"
+    ]
   },
   "packageManager": "bun@1.4.5"
 }
