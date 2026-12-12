@@ -14,12 +14,12 @@ backup=$(mktemp "${HOME}/model-effort-badges-settings.XXXXXX") &&
 
 - **Git range already on 0.8.x.** Run `bb plugin update model-effort-badges --yes`.
 - **Existing Git range such as `^0.7.0`.** On BB 0.52.0, run `bb plugin update model-effort-badges --range '^0.8.0' --yes` to keep the registration and settings.
-- **Exact tag, different source, or a BB version without `--range`.** After checking the settings backup above, switch the registration to the 0.8.0 Git tag. Removal resets the settings.
+- **Exact tag, different source, or a BB version without `--range`.** After checking the settings backup above, switch the registration to the 0.8.1 Git tag. Removal resets the settings.
 
   ```sh
   bb plugin disable model-effort-badges
   bb plugin remove model-effort-badges
-  bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.0 --yes
+  bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.1 --yes
   ```
 
 Check `bb plugin list` for the installed version. Compare `bb plugin config model-effort-badges` with the backup and restore your placement if needed. For example, use `bb plugin config model-effort-badges set placement beside` to restore `beside`.

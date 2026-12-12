@@ -1,6 +1,6 @@
 # Model & Effort Badges
 
-See the model family and reasoning effort for each BB thread’s next turn. The sidebar shows a model letter and effort strokes. Hover the badge for the full model name and effort.
+See the model family and reasoning effort for each BB thread’s next turn. The sidebar shows a model letter and effort marks. Hover the badge for the full model name and effort.
 
 ![Model and effort badges in the BB sidebar](assets/badges.png)
 
@@ -9,10 +9,10 @@ See the model family and reasoning effort for each BB thread’s next turn. The 
 Requires BB 0.46.1 and SDK 0.6.49 or later. Install the pinned Git release:
 
 ```sh
-bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.0 --yes
+bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.1 --yes
 ```
 
-You can also install from **Community Plugins → Model & Effort Badges** once the catalog lists 0.8.0. For a source that already tracks 0.8.x, run `bb plugin update model-effort-badges --yes`.
+You can also install from **Community Plugins → Model & Effort Badges** once the catalog lists 0.8.1. For a source that already tracks 0.8.x, run `bb plugin update model-effort-badges --yes`.
 
 If you have a pinned install or a catalog source that tracks `^0.7.0`, follow the [migration guide](MIGRATION.md) to keep your settings.
 
@@ -30,9 +30,9 @@ Use `bb plugin disable model-effort-badges` to turn off the badges. To uninstall
 | Qwen through OpenCode                                            | `Q` in gold                                                                                                                   |
 | Other models                                                     | First letter of the model name in a known provider’s color, or neutral if the provider is unknown. `?` means BB has no model. |
 
-The tile uses one stroke for High, two for Extra High, three for Max and four for Ultra or Ultracode. None, Minimal, Low and Medium have no strokes. GPT-6.3-Astra with Persistent has five pink strokes.
+Marks under the tile letter rank the effort like insignia. High, Extra High and Max have one, two and three small squares in the model color. Ultra or Ultracode has one larger pink square, and Persistent has two. None, Minimal, Low and Medium have no marks. The letter keeps the model color at every effort.
 
-The `under` and `beside` placements use effort codes: `0` (None), `min` (Minimal), `l` (Low), `m` (Medium), `h` (High), `xh` (Extra High), `max` (Max), `u` (Ultra), `uc` (Ultracode) and `p` (Persistent). Other efforts use their first two letters. Persistent appears as pink `Ap`. Orchestrator has no selectable effort and uses `+`, for example `N+` for Orchestrator (Neon).
+The `under` and `beside` placements use effort codes: `0` (None), `min` (Minimal), `l` (Low), `m` (Medium), `h` (High), `xh` (Extra High), `max` (Max), `u` (Ultra), `uc` (Ultracode) and `p` (Persistent). Other efforts use their first two letters. `u`, `uc` and `p` are bold pink, for example `Ap` with a pink `p` for GPT-6.3-Astra with Persistent. Orchestrator has no selectable effort and uses `+`, for example `N+` for Orchestrator (Neon).
 
 The tile includes model colors. [True Colors](https://github.com/ChrBoebel/bb-plugin-provider-brand-marks) can customize those colors. Hover or use a screen reader to get the full model name and effort. For models without effort, the tooltip shows just the model name.
 
@@ -48,7 +48,7 @@ A message sent to a thread that is already running does not change `updatedAt`, 
 
 `Badge placement` (Settings → Installed plugins → Model & Effort Badges):
 
-- `tile` (default): an 18px-wide model letter and effort strokes in place of the logo for every provider. Every effort takes the same width.
+- `tile` (default): an 18px-wide model letter and effort marks in place of the logo for every provider. Every effort takes the same width.
 - `under`: a 9px caption under every provider logo. Title width does not change.
 - `beside`: a 10.5px chip next to every provider logo. It is easier to read but takes about three title characters.
 
