@@ -185,12 +185,13 @@ function ModelEffortBadges() {
       const icon = document.querySelector<HTMLElement>(`${ICON}[data-state$="open"]`);
       const text = icon && badgeOf(icon)?.dataset.tooltip;
       const hidden = icon && document.getElementById(icon.getAttribute("aria-describedby") ?? "");
-      if (!text || !hidden?.parentElement || hidden.parentElement.querySelector(`[${TIP}]`)) return;
+      const box = hidden && (hidden.closest("[data-state]") ?? hidden.parentElement);
+      if (!text || !box || box.querySelector(`[${TIP}]`)) return;
       const line = document.createElement("div");
       line.setAttribute(TIP, "");
       line.setAttribute("aria-hidden", "true");
       line.textContent = text;
-      hidden.before(line);
+      box.append(line);
     };
 
     const sync = () => {
