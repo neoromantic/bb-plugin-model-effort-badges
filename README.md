@@ -1,46 +1,40 @@
 # Model & Effort Badges
 
-See the model family and reasoning effort for each BB thread without opening its composer. A model letter with small effort strokes sits at the provider logo; hover for the full name and effort. The badge describes the settings for the next turn. Provider colors require the separate True Colors plugin.
+See the model family and reasoning effort for each BB thread’s next turn. The sidebar shows a model letter and effort strokes. Hover the badge for the full model name and effort.
 
-![Model and effort badges in BB](assets/badges.png)
-
-_Synthetic example data in BB 0.47.1 with separate [True Colors](https://github.com/ChrBoebel/bb-plugin-provider-brand-marks) 0.1.3 by ChrBoebel. Without it, badges are gray. The tooltip preserves the full model name and exact effort._
+![Model and effort badges in the BB sidebar](assets/badges.png)
 
 ## Install
 
-Requires BB 0.46.1 and SDK 0.6.49 or later. The published version was tested on BB 0.47.1; no fresh BB 0.46.1 runtime test is claimed.
-
-Open BB’s **Community Plugins → Model & Effort Badges → Install**, or run `bb plugin install model-effort-badges`. For a specific Git release:
+Requires BB 0.46.1 and SDK 0.6.49 or later. Install the pinned Git release:
 
 ```sh
-bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.7.3 --yes
+bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.0 --yes
 ```
 
-For a tracking source, use `bb plugin update model-effort-badges --yes`. To change a pinned version or installation source, save the plugin settings, remove its registration, install the desired version, then restore those settings individually. Removal resets settings.
+You can also install from **Community Plugins → Model & Effort Badges** once the catalog lists 0.8.0. For a source that already tracks 0.8.x, run `bb plugin update model-effort-badges --yes`.
 
-To disable or uninstall, use `bb plugin disable model-effort-badges` or `bb plugin remove model-effort-badges`.
+If you have a pinned install or a catalog source that tracks `^0.7.0`, follow the [migration guide](MIGRATION.md) to keep your settings.
 
-Existing users: [migration reference](MIGRATION.md).
-
-## Try it
-
-Compare the badges when several threads use different models or effort levels. Hover a provider logo to check the full name before sending the next turn. For long thread titles, choose **Under the logo** in the plugin settings to keep their width.
+Use `bb plugin disable model-effort-badges` to turn off the badges. To uninstall, back up your settings as described in the migration guide, then run `bb plugin remove model-effort-badges`.
 
 ## Read the badges
 
-```
- A    BB                A + one stroke = GPT-6-Astra, High
- ━
- O    BB: model and …    O + four strokes = Opus 5.5, Ultracode
- ━ ━ ━ ━
-```
+| Model                                                            | Tile                                                                                                                          |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| GPT Astra, Sol, Luna                                             | `A`, `S`, `L` in the Codex color                                                                                              |
+| Claude Opus, Sonnet, Haiku, Fable, including through Antigravity | `O`, `S`, `H`, `F` in warm orange                                                                                             |
+| Gemini 4 Neon, Carbon, Hydrogen                                  | `N`, `C`, `H` in blue                                                                                                         |
+| Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon) | `N`, `C`, `A` with a line above the letter                                                                                    |
+| Grok 4.7 and Grok 4.7 Fast                                       | `G` and `F` in the sidebar text color                                                                                         |
+| Qwen through OpenCode                                            | `Q` in gold                                                                                                                   |
+| Other models                                                     | First letter of the model name in a known provider’s color, or neutral if the provider is unknown. `?` means BB has no model. |
 
-- **Letter:** the model family taken from the provider catalog name, without the vendor prefix. For example, Astra, Sol and Luna for Codex; Opus, Sonnet, Haiku and Fable for Claude.
-- **Effort:** no strokes for none/minimal/low/medium, one for high, two for extra high, three for max, four for ultra/ultracode. Hover and screen readers retain the exact level. The `under` and `beside` placements keep the text codes: `0`, `min`, `l`, `m`, `h`, `xh`, `max`, `u`, `uc`; other levels use their first two letters.
-- **Color:** the model letter and effort strokes take their hue from True Colors (`--pbm-brand-codex`, `--pbm-brand-claude-code` and its chroma settings). Without it, badges remain gray. Two providers can show the same model letter; use the full-name tooltip to distinguish them.
-- **Hover:** hover the logo for the full model name and effort. BB's own provider tooltip gets a second line, for example `GPT-6-Astra · High`.
-- **Screen readers:** the thread link reads `GPT-6-Astra, High reasoning effort` as its description.
-- **Unknown:** `?` means BB has no model for the thread. The plugin never guesses one from the provider.
+The tile uses one stroke for High, two for Extra High, three for Max and four for Ultra or Ultracode. None, Minimal, Low and Medium have no strokes. GPT-6.3-Astra with Persistent has five pink strokes.
+
+The `under` and `beside` placements use effort codes: `0` (None), `min` (Minimal), `l` (Low), `m` (Medium), `h` (High), `xh` (Extra High), `max` (Max), `u` (Ultra), `uc` (Ultracode) and `p` (Persistent). Other efforts use their first two letters. Persistent appears as pink `Ap`. Orchestrator has no selectable effort and uses `+`, for example `N+` for Orchestrator (Neon).
+
+The tile includes model colors. [True Colors](https://github.com/ChrBoebel/bb-plugin-provider-brand-marks) can customize those colors. Hover or use a screen reader to get the full model name and effort. For models without effort, the tooltip shows just the model name.
 
 ## Data
 
@@ -54,7 +48,7 @@ A message sent to a thread that is already running does not change `updatedAt`, 
 
 `Badge placement` (Settings → Installed plugins → Model & Effort Badges):
 
-- `tile` (default): Codex and Claude Code rows show an 18px-wide model letter and effort strokes instead of the logo. Its 17px height fits compact 26px rows. Every effort takes the same width; the title starts 4px after it. The badge stays inside the provider slot, clear of tree guides and chevrons. Other providers keep the logo with the caption under it.
+- `tile` (default): an 18px-wide model letter and effort strokes in place of the logo for every provider. Every effort takes the same width.
 - `under`: a 9px caption under every provider logo. Title width does not change.
 - `beside`: a 10.5px chip next to every provider logo. It is easier to read but takes about three title characters.
 
@@ -70,9 +64,7 @@ This full-trust plugin uses experimental BB APIs and internal attributes of the 
 - Internal markup it reads or decorates: `[data-sidebar-rename-row]`, `a[data-sidebar-thread-id]`, and the provider logo.
 - The plugin runs as an app overlay (`experimental_appOverlay`), because it needs `useSidebarThreads`, `useSdk` and `useSettings`.
 - It only adds its own element to `[data-sidebar-thread-provider]`, a line to that logo's tooltip, and an id to the row link's `aria-describedby`.
-- With `tile`, its CSS hides the Codex and Claude logo inside that element and widens the element to the tile. The element keeps BB's `role="img"` label and tooltip.
-- It does not touch other providers' logos, which True Colors colors, BB's spinners and activity glyphs, or BB's row actions, hover controls and keyboard behavior.
-- Those `data-sidebar-*` attributes are internal BB DOM, not a public API. If BB renames them, the badges disappear and nothing else changes.
+- With `tile`, the badge occupies the provider slot and keeps BB's provider label and tooltip.
 
 ## Data and access
 

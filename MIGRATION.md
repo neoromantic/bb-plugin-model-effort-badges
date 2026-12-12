@@ -1,8 +1,34 @@
-# Migrate from Thread Columns 0.6.0
+# Migration guide
+
+## From Model & Effort Badges 0.7.x
+
+The plugin ID stays `model-effort-badges`. The default `tile` now applies to every provider. Choose `under` if you want to keep provider logos with a caption.
+
+Before updating, save the current settings and check the saved output. Keep this backup if you plan to remove the old registration.
+
+```sh
+backup=$(mktemp "${HOME}/model-effort-badges-settings.XXXXXX") &&
+  bb plugin config model-effort-badges --json > "$backup" &&
+  cat "$backup"
+```
+
+- **Git range already on 0.8.x.** Run `bb plugin update model-effort-badges --yes`.
+- **Existing Git range such as `^0.7.0`.** On BB 0.52.0, run `bb plugin update model-effort-badges --range '^0.8.0' --yes` to keep the registration and settings.
+- **Exact tag, different source, or a BB version without `--range`.** After checking the settings backup above, switch the registration to the 0.8.0 Git tag. Removal resets the settings.
+
+  ```sh
+  bb plugin disable model-effort-badges
+  bb plugin remove model-effort-badges
+  bb plugin install git:https://github.com/neoromantic/bb-plugin-model-effort-badges.git@v0.8.0 --yes
+  ```
+
+Check `bb plugin list` for the installed version. Compare `bb plugin config model-effort-badges` with the backup and restore your placement if needed. For example, use `bb plugin config model-effort-badges set placement beside` to restore `beside`.
+
+## From Thread Columns 0.6.0
 
 Thread Columns 0.6.0 uses the stable ID `model-effort-badges`. Version 0.7.0 keeps that ID for **badges only**. Columns move to **Subthread Columns 0.1.0**, ID `subthread-columns`, installed separately.
 
-1. **Before updating**, run `bb plugin config model-effort-badges` and record your actual `columns`, `maxColumns` and `placement`. Do not replace them with defaults. For example, if your settings are `columns=off`, `maxColumns=3`, `placement=beside`, keep those exact values.
+1. **Before updating**, back up your settings with the command above and record your actual `columns`, `maxColumns` and `placement`. Do not replace them with defaults. For example, if your settings are `columns=off`, `maxColumns=3`, `placement=beside`, keep those exact values.
 2. For a pinned npm/Git source or a source change, disable and remove the old registration, then install the two published versions. In BB 0.47.1 removal resets the plugin settings but leaves its attention database intact:
 
    ```sh
@@ -22,11 +48,11 @@ Thread Columns 0.6.0 uses the stable ID `model-effort-badges`. Version 0.7.0 kee
 
 4. Check both plugins' settings against the values recorded before removal. For a normal tracking-source update, settings are retained; restore only an individual value that differs.
 
-## Page and browser choices
+### Page and browser choices
 
 Column pages move from `/plugins/model-effort-badges/columns/<thread id>` to `/plugins/subthread-columns/columns/<thread id>`. The browser session namespace changes too: an old **Only this thread** choice does not migrate. The new namespace starts with no such choices.
 
-## Attention and sidebar features
+### Attention and sidebar features
 
 0.7.0 leaves the old attention database intact and does not open it. Subthread Columns does not import that database or track unread results itself. Without Responsibilities it uses BB's waiting/pending-interaction and failed-thread data. Click-and-leave seen marks are local to the browser, not synchronized across devices; concurrent windows can overwrite a local mark and show a failure again. New results are not hidden by an older mark. If Responsibilities becomes unavailable after a successful read, its last snapshot remains until reload.
 

@@ -1,7 +1,7 @@
 # Demo provenance
 
-`badges.png` is an unmodified screenshot of official BB 0.47.1, captured on 7 November 2026 in an isolated disposable runtime. All titles, messages and states are synthetic. No provider credentials or real agent runs were used.
+`badges.png` was captured on 13 December 2026 from the official BB 0.52.0 web UI in a clean, isolated runtime. The screenshot uses Model & Effort Badges 0.8.0 in its default tile placement, with rendering code from commit `0016504ed96320d9869d6e8b738a911d39200f22`. Antigravity Provider + 0.2.26 registers the Antigravity rows. The project, thread titles, and conversation are synthetic. No provider credentials were used and no models were run.
 
-Model & Effort Badges 0.7.1 uses this release’s source, with `placement=tile` (default). Provider colors come from the separate **True Colors** (`provider-brand-marks`) 0.1.3 by **ChrBoebel**, commit [`7a326de2e69b4cff80d2c6fbad9a424dd7dccf73`](https://github.com/ChrBoebel/bb-plugin-provider-brand-marks/tree/7a326de2e69b4cff80d2c6fbad9a424dd7dccf73). Without it, badges are gray.
+From top to bottom the rows show GPT-6.3-Astra (persistent), Gemini 4 Neon (extra high), Gemini 4 Carbon (high), Grok 4.7 (extra high), a local OpenCode Qwen4‑35B example (low), and Claude Opus 5.5 (Ultracode). The Astra tooltip is open. It uses the display name supplied through the isolated BB instance’s `customModels` setting.
 
-The six visible rows use high, ultracode, max, medium, high and extra-high effort, in order. The real tooltip reads `Opus 5.5 · Extra High`, using the installed provider catalog. Responsibilities and Subthread Columns were absent. Default dark theme, 1440×900 CSS pixels at 2× scale; PNG 2880×1800. No crop, resize or UI redraw.
+Captured in the default dark theme with headless Chrome at 880×600 CSS pixels and 2× scale. The final 1760×544 PNG is the top portion of that capture. The crop preserves the original pixels. The DOM was checked for all six tiles, their computed colors, and the Astra model line inside BB’s visible tooltip.
