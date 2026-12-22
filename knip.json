@@ -7,6 +7,7 @@
     "tailwindcss",
     "@tailwindcss/node",
     "@tailwindcss/oxide",
-    "react"
+    "react",
+    "@interfere/landmines"
   ]
 }
