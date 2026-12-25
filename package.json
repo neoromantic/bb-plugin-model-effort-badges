@@ -41,7 +41,7 @@
     "esbuild": "0.28.1",
     "knip": "6.45.1",
     "tailwindcss": "4.3.0",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "engines": {
     "bb": ">=0.46.1",
