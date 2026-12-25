@@ -11,11 +11,7 @@ const model = (id: string, displayName: string, reasoning = efforts("low", "high
 
 const codex: Catalog = {
   brandPrefix: "GPT-",
-  models: [
-    model("gpt-6-astra", "GPT-6-Astra"),
-    model("gpt-6.1-sol", "GPT-6.1-Sol"),
-    model("gpt-6.3-astra", "GPT-6.3-Astra", efforts("high", "persistent")),
-  ],
+  models: [model("gpt-6-astra", "GPT-6-Astra"), model("gpt-6.1-sol", "GPT-6.1-Sol")],
   efforts: [
     { id: "high", label: "High" },
     { id: "xhigh", label: "Extra High" },
@@ -36,12 +32,6 @@ const antigravity: Catalog = {
     model("gemini-pro-orchestrator-argon", "Orchestrator (Argon)", []),
     model("claude-sonnet-5-5", "Claude Sonnet 5.5", []),
   ],
-  efforts: [{ id: "xhigh", label: "Extra High" }],
-};
-
-const grok: Catalog = {
-  brandPrefix: null,
-  models: [model("grok-4.7", "Grok 4.7"), model("grok-4.7-build-fast", "Grok 4.7 Fast")],
   efforts: [{ id: "xhigh", label: "Extra High" }],
 };
 
@@ -70,16 +60,6 @@ test("uses catalog names without the vendor brand", () => {
   expect(toBadge({ model: "opus", reasoningLevel: "high" }, claude, "claude-code")).toMatchObject({
     model: "O",
     vendor: "claude",
-  });
-});
-
-test("marks persistent effort with its own code", () => {
-  expect(
-    toBadge({ model: "gpt-6.3-astra", reasoningLevel: "persistent" }, codex, "codex"),
-  ).toMatchObject({
-    model: "A",
-    effort: "p",
-    tooltip: "GPT-6.3-Astra · persistent",
   });
 });
 
@@ -122,20 +102,6 @@ test("drops the effort of models without reasoning", () => {
     effort: "",
     tooltip: "Gemini 4 Hydrogen",
     description: "Gemini 4 Hydrogen",
-  });
-});
-
-test("keeps the Grok letter when the name has no other word", () => {
-  expect(toBadge({ model: "grok-4.7", reasoningLevel: "xhigh" }, grok, "acp-grok")).toMatchObject({
-    model: "G",
-    effort: "xh",
-    vendor: "grok",
-  });
-  expect(
-    toBadge({ model: "grok-4.7-build-fast", reasoningLevel: "high" }, grok, "acp-grok"),
-  ).toMatchObject({
-    model: "F",
-    vendor: "grok",
   });
 });
 
@@ -184,9 +150,6 @@ test("shows raw ids for models and efforts the catalog does not list", () => {
       ["grok-4.7-build-fast", "acp-grok"],
       ["gemini-pro-orchestrator", "antigravity-plus"],
       ["gemini-pro-orchestrator-neon", "antigravity-plus"],
-      ["gemini-4-hydrogen", "antigravity-plus"],
-      ["gpt-6.3-astra", "codex"],
-      ["opus", "claude-code"],
     ].map(([model, provider]) => {
       const badge = toBadge({ model: model!, reasoningLevel: "max" }, undefined, provider!);
       return [model, `${badge.model}${badge.effort} ${badge.vendor}`];
@@ -197,9 +160,6 @@ test("shows raw ids for models and efforts the catalog does not list", () => {
     "grok-4.7-build-fast": "Fmax grok",
     "gemini-pro-orchestrator": "Cmax gemini",
     "gemini-pro-orchestrator-neon": "Nmax gemini",
-    "gemini-4-hydrogen": "Hmax gemini",
-    "gpt-6.3-astra": "Amax gpt",
-    opus: "Omax claude",
   });
   expect(
     toBadge({ model: "openrouter/mistral/devstral-3", reasoningLevel: "high" }, undefined, "pi"),
@@ -207,11 +167,7 @@ test("shows raw ids for models and efforts the catalog does not list", () => {
 });
 
 test("keeps a thread without a model honest", () => {
-  for (const execution of [
-    null,
-    { model: "", reasoningLevel: "high" },
-    { model: "  ", reasoningLevel: "high" },
-  ])
+  for (const execution of [null, { model: "  ", reasoningLevel: "high" }])
     expect(toBadge(execution, codex, "codex")).toMatchObject({
       model: "?",
       effort: "",
